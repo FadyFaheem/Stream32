@@ -36,7 +36,7 @@ Download the latest build for your operating system from the
 | Operating system | Download | Notes |
 | --- | --- | --- |
 | Windows | NSIS installer or portable `.exe` | The installer registers auto-update; the portable build runs without installing |
-| macOS | `.dmg` or `.zip` | Builds are currently **unsigned**: right-click the app and choose **Open** the first time, and expect to install updates manually |
+| macOS | `.dmg` or `.zip` | Pick `arm64` for Apple Silicon (M-series) or `x64` for Intel. Builds are currently **unsigned**: right-click the app and choose **Open** the first time, and expect to install updates manually |
 | Linux | `.AppImage` or `.deb` | Mark the AppImage executable, or install the `.deb` with your package manager |
 
 The app runs from the system tray. It can start quietly at login and checks

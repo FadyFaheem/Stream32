@@ -34,12 +34,15 @@ jobs:
           - platform: Windows
             os: windows-latest
             target: win
+            arch: "--x64"
           - platform: macOS
             os: macos-latest
             target: mac
+            arch: "--x64 --arm64"
           - platform: Linux
             os: ubuntu-latest
             target: linux
+            arch: "--x64"
 
     defaults:
       run:
@@ -74,4 +77,4 @@ jobs:
           node ../plugins/tools/build-catalog.js --validate-only
 
       - name: Package application
-        run: npm run dist -- --${{ matrix.target }} --x64 --publish never
+        run: npm run dist -- --${{ matrix.target }} ${{ matrix.arch }} --publish never

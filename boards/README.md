@@ -97,6 +97,21 @@ Elecrow `CrowPanel Advanced 10.1"` (profile
   raw ADC pair for each press; put those values in `BSP_TOUCH_RAW_*` in
   `firmware/components/cyd_bsp/cyd_bsp.c`.
 
+Freenove `FNK0104N` (profile `freenove-fnk0104n`):
+
+- ESP32-S3 N16R8, 3.5-inch ST77922 320x480 panel on QSPI with integrated
+  capacitive touch, and a PWM backlight on GPIO41
+- Up to 15 keys per page and 8 pages. The board starts in landscape at 270°,
+  and the grid re-flows when it is turned to portrait.
+- Native USB Serial/JTAG (`303a:1001`)
+- Display, touch, USB protocol, brightness, blanking, rotation, and flashing
+  from the desktop app have been validated on physical hardware.
+- Only the 3.5-inch **N** variant. The other FNK0104 boards have different
+  display controllers and pins.
+- The panel's reset line is tied to the chip's EN pin, so a reset over USB does
+  not power-cycle the display. If the screen stays black after the first
+  flash, unplug and reconnect USB.
+
 The Espressif ROM reports the chip family, which the desktop verifies
 before erasing. The ROM cannot identify the attached display or PCB
 revision, so the user-visible silkscreen confirmation is the final
@@ -311,7 +326,8 @@ There are two ways a board can turn. The Cheap Yellow Display turns its
 panel, through the `esp_lcd_panel_swap_xy` and mirror calls `esp_lvgl_port`
 writes into MADCTL for it. The Waveshare RGB panels cannot change scan order
 through their ESP-IDF panel drivers, so they are registered with `sw_rotate`
-instead. The port rotates each flushed buffer with `lv_draw_sw_rotate` and
+instead, and so is the Freenove FNK0104N, whose QSPI panel does not swap its
+axes reliably. The port rotates each flushed buffer with `lv_draw_sw_rotate` and
 leaves the panel's scan order alone. Either way LVGL turns every touch sample
 by the display rotation, so the glass follows without recalibration, and
 either way the board is asked through the same `rotation` field. The MIPI-DSI
@@ -391,7 +407,7 @@ Touches remain
 consumed during host-forced sleep, so locked computers cannot run key actions.
 The optional `brightness` field is bounded to 0-100 and is sent only when hello
 also advertises `display-brightness`. The global desktop brightness setting
-therefore controls the Elecrow and Waveshare Rev 4 PWM backlights and is
+therefore controls the Elecrow, Waveshare Rev 4, and Freenove PWM backlights and is
 restored after idle or lock sleep. CrowPanel blanking keeps its EK79007/DSI
 and LVGL touch polling active while switching off the power-dominant PWM
 backlight, so an idle wake touch is reliable. Waveshare Rev 4 blanking turns

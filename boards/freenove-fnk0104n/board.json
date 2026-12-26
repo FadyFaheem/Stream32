@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "freenove-fnk0104n",
+  "name": "Freenove ESP32-S3 Display 3.5\"",
+  "vendor": "Freenove",
+  "hardwareRevision": "FNK0104N",
+  "chip": "ESP32-S3",
+  "protocolVersion": 1,
+  "minimumDesktopVersion": "1.10.0",
+  "postFlashReset": "automatic",
+  "usbFilters": [
+    {
+      "usbVendorId": 12346,
+      "usbProductId": 4097
+    }
+  ],
+  "deck": {
+    "maxRows": 5,
+    "maxCols": 5,
+    "maxKeys": 15,
+    "maxPages": 8
+  },
+  "firmware": {
+    "version": "0.1.0",
+    "projectPath": "firmware",
+    "imageName": "freenove-fnk0104n-0.1.0.bin",
+    "offset": 0
+  },
+  "capabilities": [
+    "display",
+    "brightness",
+    "touch",
+    "usb-serial-jtag"
+  ],
+  "recoveryInstructions": [
+    "Disconnect power from the board.",
+    "Hold BOOT while reconnecting the USB data cable, then release BOOT.",
+    "Leave Full erase off to preserve saved decks; enable it only for slow, destructive troubleshooting.",
+    "The desktop resets the board automatically after a successful flash. If the screen stays black after the first flash, unplug and reconnect USB: the panel is only fully reset by a power cycle."
+  ]
+}

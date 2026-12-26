@@ -1,0 +1,12 @@
+dependencies:
+  idf:
+    version: ">=5.4.4,<5.5"
+  espressif/esp_lcd_st77922:
+    version: "2.1.1"
+  espressif/esp_lcd_touch_st7123:
+    version: "1.0.2"
+  espressif/esp_lvgl_port:
+    version: "2.5.0"
+  lvgl/lvgl:
+    public: true
+    version: "9.2.0"

@@ -1,0 +1,9 @@
+dependencies:
+  espressif/esp_lcd_st77922:
+    version: "*"
+  espressif/esp_lcd_touch_st7123:
+    version: "*"
+  espressif/esp_lvgl_port:
+    version: "*"
+  lvgl/lvgl:
+    version: "9.2.0"

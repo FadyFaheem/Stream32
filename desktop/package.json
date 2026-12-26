@@ -97,18 +97,22 @@
     "mac": {
       "icon": "../assets/logo.png",
       "category": "public.app-category.utilities",
+      "identity": "-",
+      "hardenedRuntime": false,
       "artifactName": "${productName}-${version}-${arch}.${ext}",
       "target": [
         {
           "target": "dmg",
           "arch": [
-            "x64"
+            "x64",
+            "arm64"
           ]
         },
         {
           "target": "zip",
           "arch": [
-            "x64"
+            "x64",
+            "arm64"
           ]
         }
       ]

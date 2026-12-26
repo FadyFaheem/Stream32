@@ -66,14 +66,17 @@ jobs:
           - platform: Windows
             os: windows-latest
             target: win
+            arch: "--x64"
             suffix: ""
           - platform: macOS
             os: macos-latest
             target: mac
+            arch: "--x64 --arm64"
             suffix: "-mac"
           - platform: Linux
             os: ubuntu-latest
             target: linux
+            arch: "--x64"
             suffix: "-linux"
 
     defaults:
@@ -109,7 +112,7 @@ jobs:
         run: npm test
 
       - name: Build release artifacts
-        run: npm run dist -- --${{ matrix.target }} --x64 --publish never
+        run: npm run dist -- --${{ matrix.target }} ${{ matrix.arch }} --publish never
 
       - name: Verify updater metadata
         # Windows runners default to pwsh, which rewrites the quoting.

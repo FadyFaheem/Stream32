@@ -428,6 +428,45 @@ test('the Waveshare 4.3B uses its direct RGB panel and CH422G controls', () => {
   assert.doesNotMatch(bsp, /st7701|CH32V003|custom_io_expander/i);
 });
 
+test('the Freenove FNK0104N turns in software on 4-pixel boundaries', () => {
+  const firmware = path.join(ROOT, 'boards', 'freenove-fnk0104n', 'firmware');
+  const bsp = read(
+    path.join(firmware, 'components', 'freenove_bsp', 'freenove_bsp.c'),
+  );
+  const main = read(path.join(firmware, 'main', 'main.c'));
+
+  assert.match(bsp, /\.sw_rotate = true/);
+  assert.match(bsp, /#define BSP_DEFAULT_ROTATION 270\b/);
+  assert.equal(bsp.match(/lv_display_set_rotation\(/g)?.length, 1);
+
+  // The panel addresses columns in groups of four, and rotation decides which
+  // logical axis those columns are, so both have to be rounded outwards.
+  assert.match(bsp, /align_area,\s*LV_EVENT_INVALIDATE_AREA/);
+  for (const axis of ['x', 'y']) {
+    assert.match(bsp, new RegExp(`area->${axis}1 &= ~3;`));
+    assert.match(bsp, new RegExp(`area->${axis}2 \\|= 3;`));
+  }
+
+  // The touch driver waits too briefly after its own reset, so the BSP owns
+  // the reset line and must not hand it over.
+  assert.match(bsp, /\.rst_gpio_num = GPIO_NUM_NC/);
+  assert.match(
+    bsp,
+    /gpio_set_level\(BSP_TOUCH_RST, 1\)[\s\S]{0,80}vTaskDelay\(pdMS_TO_TICKS\(100\)\)/,
+  );
+
+  // A lifting finger bounces, and the second contact would undo Sleep or press
+  // the key under a wake touch, so a release has to outlast it.
+  assert.match(bsp, /#define BSP_TOUCH_RELEASE_MS 50\b/);
+  assert.match(bsp, /lv_tick_elaps\(last_contact\) >= BSP_TOUCH_RELEASE_MS/);
+  assert.match(bsp, /lv_indev_set_read_cb\(input, touch_read_cb\)/);
+  assert.doesNotMatch(bsp, /lvgl_port_add_touch\(/);
+
+  // PWM brightness is real here; inversion and mirroring are not offered.
+  assert.match(main, /display-brightness/);
+  assert.doesNotMatch(main, /display-invert|display-flip/);
+});
+
 test('a board offering rotation says which way it is already turned', () => {
   // It is stored in NVS, so a board that never reports it leaves the Devices
   // page showing 0° for a screen that came up sideways.
@@ -567,6 +606,7 @@ test('every board answers the calibration and invert BSP contract', () => {
     ['waveshare-esp32-s3-touch-lcd-4-3b', 'waveshare_bsp/waveshare_bsp.c'],
     ['elecrow-crowpanel-advanced-10-1-esp32-p4', 'elecrow_bsp/elecrow_bsp.c'],
     ['esp32-2432s028r-ili9341', 'cyd_bsp/cyd_bsp.c'],
+    ['freenove-fnk0104n', 'freenove_bsp/freenove_bsp.c'],
   ];
 
   // deck_ui declares these extern, so a board that omits one fails to link.
@@ -649,6 +689,7 @@ const BOARDS = [
   'waveshare-esp32-s3-touch-lcd-4-3b',
   'elecrow-crowpanel-advanced-10-1-esp32-p4',
   'esp32-2432s028r-ili9341',
+  'freenove-fnk0104n',
 ];
 
 test('every board transport dispatches through the shared protocol module', () => {

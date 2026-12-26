@@ -20,6 +20,7 @@ compatible.
 | Waveshare `ESP32-S3-Touch-LCD-4.3B` | 4.3" | 800x480 | up to 40 keys/page, 8 pages | Hardware-validated source profile; local build required until a release image is published |
 | [Elecrow `CrowPanel Advanced 10.1"`](#elecrow-crowpanel-advanced-101-esp32-p4) | 10.1" | 1024x600 | up to 40 keys/page, 8 pages | A large deck with many keys per page |
 | [`ESP32-2432S028R`](#esp32-2432s028r-cheap-yellow-display) | 2.8" | 320x240 | up to 12 keys/page, 8 pages | The cheapest way to try Stream32 |
+| [Freenove `FNK0104N`](#freenove-fnk0104n) | 3.5" | 320x480 | up to 15 keys/page, 8 pages | A small, single-cable deck with capacitive touch |
 
 ## Waveshare ESP32-S3-Touch-LCD-4
 
@@ -97,10 +98,24 @@ dual-connector board has been confirmed working on the Stream32 profile.
 - Some USB-C revisions omit the CC resistors, so a USB-C-to-USB-C cable may
   not power the board. A USB-A-to-USB-C cable avoids the problem.
 
+## Freenove FNK0104N
+
+A 3.5-inch, 320x480 capacitive touch panel on the ESP32-S3, with
+software-controlled brightness. It flashes and communicates over a single
+native USB-C connection and starts in landscape, where a 5x3 page gives keys
+of about 13 mm.
+
+- **Confirm before ordering:**
+  - It is the **3.5-inch** model **FNK0104N**. Freenove sells other sizes under
+    the same FNK0104 number, and those use different display controllers and
+    pins; this firmware will not work on them.
+- The speaker, microphone, RGB LED, microSD slot, and battery connector are
+  not used by Stream32.
+
 ## What else you need
 
-- A **USB data cable** (not a charge-only cable). The Waveshare uses its USB-C
-  port; the CrowPanel uses the port labeled **UART0**. A second data cable for
+- A **USB data cable** (not a charge-only cable). The Waveshare and Freenove boards use
+  their USB-C port; the CrowPanel uses the port labeled **UART0**. A second data cable for
   the CrowPanel's **USB 2.0** port is optional but recommended.
 - Nothing else is required to get started. Enclosures and stands are optional and
   up to you. Printable designs for the CrowPanel 10.1" (case and stand) and a

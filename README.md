@@ -62,6 +62,7 @@ including the USB and power requirements for each board.
 | Waveshare `ESP32-S3-Touch-LCD-4.3B` | 800x480, 4.3" | up to 40 keys/page, 8 pages | Hardware-validated source profile; a release image is still pending |
 | Elecrow `CrowPanel Advanced 10.1"` ESP32-P4 | 1024x600, 10.1" | up to 40 keys/page, 8 pages | UART0 carries power, data, and flashing; USB 2.0 adds power and a much faster sync link |
 | `ESP32-2432S028R` "Cheap Yellow Display" | 320x240, 2.8" | up to 12 keys/page, 8 pages | Sold with more than one panel controller; see the buying notes before picking a profile |
+| Freenove `FNK0104N` (ESP32-S3) | 320x480, 3.5" | up to 15 keys/page, 8 pages | Only the 3.5" **N** variant; the other FNK0104 boards use different displays |
 
 Purchase links and buying tips are in [Buying a display](./boards/BUYING.md).
 Firmware, flashing, and the USB protocol are documented in

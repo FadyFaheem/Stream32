@@ -11,7 +11,7 @@ You will need:
 
 ## 1. Choose and connect your hardware
 
-Stream32 supports four off-the-shelf displays. Confirm you have the right one
+Stream32 supports five off-the-shelf displays. Confirm you have the right one
 before flashing, because look-alike products are not interchangeable.
 
 | Display | Confirm before you flash | Power and data |
@@ -20,6 +20,7 @@ before flashing, because look-alike products are not interchangeable.
 | Waveshare `ESP32-S3-Touch-LCD-4.3B` | Exact **4.3B**, 800x480 model; hardware validated, but a local build is required until a release image is published | Single USB-C carries data and power |
 | Elecrow `CrowPanel Advanced 10.1"` ESP32-P4 | It is the **10.1" ESP32-P4** model, not a 5"/7"/9" or ESP32-S3 variant | **UART0** carries power and data and is the only port that can flash it; connecting **USB 2.0** as well adds power and a much faster sync link |
 | `ESP32-2432S028R` "Cheap Yellow Display" | It is the **R** (resistive touch) model. The panel controller varies between batches, so check the screen after the first flash | USB-C carries data and power |
+| Freenove `FNK0104N` | It is the **3.5"** model with a 320x480 capacitive touch panel; the other FNK0104 variants use different displays | Single USB-C carries data and power |
 
 See [Buying a display](../boards/BUYING.md) for exactly what to look for on each
 product page.
